@@ -1,2 +1,2 @@
-# respiratory-Yaswanth
+# respiratory-chandu
 Crop recommendation System
