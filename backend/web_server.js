@@ -10,7 +10,7 @@ const path = require("path");
 
 const app = express();
 
-const PORT = process.env.PORT || 10000;
+const PORT = process.env.PORT || 3000;
 
 // ----------------------------
 // PYTHON ML API URL
@@ -21,15 +21,15 @@ function normalizePythonBaseUrl(url) {
     .replace(/\/+$/, "");
 }
 
+const PYTHON_API_URL = normalizePythonBaseUrl(
+  process.env.PYTHON_API_URL || "http://127.0.0.1:8001"
+);
+
 if (!process.env.PYTHON_API_URL) {
-  throw new Error(
-    "PYTHON_API_URL environment variable is required"
+  console.warn(
+    "PYTHON_API_URL not set; defaulting to http://127.0.0.1:8001"
   );
 }
-
-const PYTHON_API_URL = normalizePythonBaseUrl(
-  process.env.PYTHON_API_URL
-);
 
 console.log("Using ML API:", PYTHON_API_URL);
 
@@ -51,11 +51,8 @@ const PYTHON_API_MAX_RETRIES = parseInt(
 // ----------------------------
 const MONGO_URI =
   process.env.DATABASE_URL ||
-  process.env.MONGO_URI;
-
-if (!MONGO_URI) {
-  throw new Error("MongoDB URI missing");
-}
+  process.env.MONGO_URI ||
+  "mongodb://127.0.0.1:27017";
 
 // ----------------------------
 // JWT
